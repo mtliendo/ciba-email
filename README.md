@@ -8,6 +8,8 @@ An Auth0 learning demo: draft an event, approve it in your inbox with CIBA, and 
 
 ## Run locally
 
+For the customer-zero walkthrough, use [docs/getting-started.md](docs/getting-started.md).
+
 Use Node 24 and pnpm. Copy `.env.example` to `.env.local` and fill in the values. Generate `AUTH0_SECRET` with `openssl rand -hex 32`.
 
 1. Create a **Regular Web Application** with a client secret (Post) on a tenant that supports CIBA email and Token Vault. Allow `http://localhost:3000/auth/callback` as a callback; allow `http://localhost:3000` for logout and web origins.
