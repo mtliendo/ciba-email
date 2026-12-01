@@ -19,8 +19,8 @@ Do not write real passwords, client secrets, access tokens, or refresh tokens in
 | Request approval for a future event | Auth0 sends an email to the signed-in user's verified address |
 | Compare the app and email | The event title, UTC start, duration, and request code match before approval |
 | Approve the email request | The app reaches **Approved · Event created** and the event appears on the user's primary Google Calendar |
-| Decline the email request | The app reports that no event was created, and nothing appears in Google Calendar |
-| Let the request expire | The app reports expiration, and nothing appears in Google Calendar |
+| Decline the email request | The app shows **Approval declined** ("No event was created."), and nothing appears in Google Calendar |
+| Let the request expire | The app shows **Approval expired**, and nothing appears in Google Calendar |
 
 The approval email is the security boundary. Do not approve a request whose event details or request code do not match the app.
 
@@ -35,10 +35,10 @@ Use this path for a quick QA pass. Use a private browser window if you want a cl
 5. Enter an event title, a future start time in the browser's local time zone, and a duration. Select **Review event**.
 6. Check the local and UTC start times. Select **Request email approval**.
 7. Open the approval email. Compare the event details and request code with the pending request in the app.
-8. Approve the request. Return to the app and wait for **Approved · Event created**.
-9. Open the event in Google Calendar. Confirm the title, start time, and duration. The demo uses `sendUpdates=none`, so attendees are not notified.
-10. Request another approval and decline it. Confirm that the app says no event was created and Google Calendar does not gain an event.
-11. If time allows, request another approval and let it expire. Confirm the same no-write result.
+8. Approve the request. Auth0's default hosted review screen only shows **Accept** and **Decline**. It does not show the event details or request code, so verify both in the email before clicking through. Return to the app and wait for **Approved · Event created**.
+9. Select **Open in Google Calendar** directly under **Approved · Event created**. Confirm the title, start time, and duration. Google Calendar displays the event in the Calendar account's own time zone, which may differ from the browser's time zone while representing the same instant. The demo uses `sendUpdates=none`, so attendees are not notified.
+10. Request another approval and decline it. Confirm that the app shows **Approval declined** ("No event was created.") and Google Calendar does not gain an event.
+11. If time allows, request another approval and let it expire. Confirm that the app shows **Approval expired** and Google Calendar does not gain an event.
 
 If approval succeeds but the app says Calendar access is missing, reconnect Google Calendar and request a new approval. Do not treat the old approved request as retried automatically; check Calendar before making another request.
 
@@ -98,7 +98,7 @@ Official reference: [Configure Client-Initiated Backchannel Authentication](http
 
 ### 4. Enable email as the CIBA notification channel
 
-In the application's **Client-Initiated Backchannel Authentication (CIBA)** section, enable **Email**. The demo requests a 600 second approval expiry. Auth0 uses email for CIBA requests with `requested_expiry` values from 301 through 259200 seconds when that channel is enabled.
+In the application's **Settings → Client-Initiated Backchannel Authentication (CIBA) → Notification Channels** section, enable **Email**. Disable **Guardian Push** when Guardian is not configured on the tenant. The demo requests a 600 second approval expiry. Auth0 uses email for CIBA requests with `requested_expiry` values from 301 through 259200 seconds when that channel is enabled.
 
 ![Email enabled as the CIBA notification channel](getting-started/04-app-ciba-email-channel.png)
 
